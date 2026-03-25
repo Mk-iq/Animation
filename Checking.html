@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Carousel + Form</title>
+
+<style>
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  background:#111;
+  color:white;
+  font-family:Arial;
+  gap:30px;
+}
+
+/* FORM */
+table{
+  background:#222;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+td{
+  padding:10px;
+}
+
+input[type="text"],
+input[type="number"]{
+  padding:10px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+  width:180px;
+}
+
+/* BUTTONS (Professional) */
+input[type="submit"],
+input[type="reset"]{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* Submit */
+input[type="submit"]{
+  background:linear-gradient(45deg, #00c6ff, #0072ff);
+  color:white;
+}
+
+input[type="submit"]:hover{
+  transform:scale(1.05);
+  box-shadow:0 5px 15px rgba(0,114,255,0.5);
+}
+
+/* Reset */
+input[type="reset"]{
+  background:linear-gradient(45deg, #ff416c, #ff4b2b);
+  color:white;
+}
+
+input[type="reset"]:hover{
+  transform:scale(1.05);
+  box-shadow:0 5px 15px rgba(255,75,43,0.5);
+}
+
+/* CAROUSEL */
+.carousel{
+  width:900px;
+  overflow:hidden;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.track{
+  display:flex;
+  gap:20px;
+  width:max-content;
+  animation: scroll 20s linear infinite;
+}
+
+.track img{
+  width:300px;
+  height:200px;
+  border-radius:12px;
+  object-fit:cover;
+}
+
+/* Animation */
+@keyframes scroll{
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(-50%);
+  }
+}
+
+/* BONUS: Hover pause */
+.track:hover{
+  animation-play-state: paused;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+  <div class="track">
+
+    <img src="https://picsum.photos/id/1011/300/200">
+    <img src="https://picsum.photos/id/1015/300/200">
+    <img src="https://picsum.photos/id/1016/300/200">
+    <img src="https://picsum.photos/id/1020/300/200">
+    <img src="https://picsum.photos/id/1024/300/200">
+
+    <!-- Duplicate for infinite -->
+    <img src="https://picsum.photos/id/1011/300/200">
+    <img src="https://picsum.photos/id/1015/300/200">
+    <img src="https://picsum.photos/id/1016/300/200">
+    <img src="https://picsum.photos/id/1020/300/200">
+    <img src="https://picsum.photos/id/1024/300/200">
+
+  </div>
+</div>
+
+<!-- FORM -->
+<form>
+  <table>
+    <tr>
+      <td>Name</td>
+      <td><input type="text" placeholder="Enter your Name"></td>
+    </tr>
+
+    <tr>
+      <td>Age</td>
+      <td><input type="number" placeholder="Enter your Age"></td>
+    </tr>
+
+    <tr>
+      <td>
+        <input type="submit" value="Submit Form">
+      </td>
+      <td>
+        <input type="reset" value="Clear">
+      </td>
+    </tr>
+  </table>
+</form>
+
+</body>
+</html>
